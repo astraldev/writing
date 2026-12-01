@@ -11,12 +11,14 @@ the replacements I accepted.
 
 ```
 skills/writing/
-  SKILL.md                   work order, sentence rules, banned words, docs shape, hand-off
+  SKILL.md                   core rules, banned words, work order, hand-off, routing
   references/
-    checklist.md             the per-statement check, run on the whole page before hand-off
+    sentences.md             sentence rules and shapes that read as generated
+    pages.md                 docs, guides, READMEs: structure, samples, callouts, citations
+    changelogs.md            changelog entries, release notes, announcements
+    replies.md               chat replies, plans, commits, PR text, code comments
     before-after.md          rejected sentences with the replacement that passed
-    tone.md                  reply voice: shape, attributes, lexicon, channels
-    voice-rules.md           reference pages, dev notes, changelogs, PR text
+    checklist.md             the check to run on the whole page before hand-off
 ```
 
 ## Install
