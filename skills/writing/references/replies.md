@@ -76,6 +76,40 @@ Follow the reference-page voice in [`pages.md`](./pages.md#who-the-page-talks-to
 third person about the change, no "we", no "please". Say what changed and why,
 how it was verified, and what is still open.
 
+- **No bloat.** A reviewer reads the description before the diff, so it holds
+  only what the diff cannot show at a glance. No per-file list, no story of the
+  work.
+- **Clear sections.** Short headings for what changed, verification and what is
+  open. A section with nothing to say is left out.
+- **Simple bullets and short prose.** One fact per bullet, plain lines with no
+  bold lead. Every sentence follows [`sentences.md`](./sentences.md) and the
+  banned words in [`SKILL.md`](../SKILL.md#banned-words).
+- **A `diff` block for every API change.** Show the old and new signature, type
+  or record shape in a few lines, so the reviewer sees the change without
+  opening the code.
+
+Example:
+
+````markdown
+## What changed
+
+- Token metadata moves into one `ext` field typed from a registry.
+- `AnswerRoute` reads `ext.alternatives` instead of `alternatives`.
+
+```diff
+- interface Token { text: string; alternatives?: WordAlternative[] }
++ interface Token { text: string; ext: TokenExtensions }
+```
+
+## Verified
+
+- `pnpm typecheck` and the practice screen's behaviour tests pass.
+
+## Open
+
+- The `reason` extension has no UI yet.
+````
+
 ## Code comments
 
 - Only for a fact the code cannot carry: a non-obvious mechanism, a platform gap,
